@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nizar Neon Room</title>
+    <style>
+        body { background: #0b0b0f; color: white; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .chat-box { width: 90%; max-width: 400px; background: #13131a; padding: 20px; border-radius: 12px; border: 1px solid #00ff87; box-shadow: 0 0 20px rgba(0, 255, 135, 0.1); }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2d2d3f; padding-bottom: 10px; }
+        .counter { background: rgba(0, 255, 135, 0.2); color: #00ff87; padding: 5px 10px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; }
+        .voice-controls { display: flex; justify-content: center; margin: 10px 0; }
+        .vocal-btn { background: #1b1b24; color: #00ff87; border: 1px solid #00ff87; padding: 8px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .vocal-btn.active { background: #00ff87; color: #0b0b0f; }
+        #messages { height: 200px; overflow-y: auto; border: 1px solid #2d2d3f; margin: 15px 0; padding: 10px; border-radius: 6px; list-style: none; }
+        #messages li { margin-bottom: 8px; padding: 6px; background: #1b1b24; border-radius: 4px; border-left: 3px solid #00ff87; word-wrap: break-word; }
+        .input-area { display: flex; gap: 10px; }
+        input { flex: 1; padding: 10px; background: #1b1b24; border: 1px solid #2d2d3f; color: white; border-radius: 6px; }
+        .send-btn { background: #00ff87; color: #0b0b0f; border: none; padding: 10px 15px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    </style>
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+
+    <div class="chat-box">
+        <div class="header">
+            <h3>NIZAR ROOM</h3>
+            <div class="counter" id="userCount">Users Online: 0</div>
+        </div>
+
+        <div class="voice-controls">
+            <button id="vocalBtn" class="vocal-btn" onclick="toggleVoice()">Connect to Voice 🎙️</button>
+        </div>
+
+        <ul id="messages"></ul>
+        
+        <div class="input-area">
+            <input id="m" autocomplete="off" placeholder="Kteb chi 7aja..." />
+            <button class="send-btn" onclick="sendMsg()">Send</button>
+        </div>
+    </div>
+
+    <audio id="remoteAudio" autoplay></audio>
+
+    <script>
+        // Hna l-fiks: itissal automatic bla variables kharijiya d path
+        const socket = io();
+        let micStarted = false;
+        let peerConnection;
+
+        socket.on('connect', () => {
+            console.log("Connected to server successfully!");
+        });
+
+        socket.on('updateUserCount', (count) => {
+            document.getElementById('userCount').innerText = `Users Online: ${count}`;
+        });
+
+        socket.on('chatMessage', (msg) => {
+            const li = document.createElement('li');
+            li.innerText = msg;
+            document.getElementById('messages').appendChild(li);
+            document.getElementById('messages').scrollTop = document.getElementById('messages').scrollHeight;
+        });
+
+        function sendMsg() {
+            const input = document.getElementById('m');
+            if(input.value) {
+                socket.emit('chatMessage', input.value);
+                input.value = '';
+            }
+        }
+
+        async function toggleVoice() {
+            if (micStarted) return;
+            const btn = document.getElementById('vocalBtn');
+            btn.innerText = "Connecting...";
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                peerConnection = new RTCPeerConnection({
+                    iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
+                });
+
+                stream.getTracks().forEach(track => peerConnection.addTrack(track, stream));
+
+                peerConnection.ontrack = (event) => {
+                    document.getElementById('remoteAudio').srcObject = event.streams[0];
+                };
+
+                peerConnection.onicecandidate = (event) => {
+                    if (event.candidate) socket.emit('signal', { ice: event.candidate });
+                };
+
+                const offer = await peerConnection.createOffer();
+                await peerConnection.setLocalDescription(offer);
+                socket.emit('signal', { sdp: offer });
+
+                micStarted = true;
+                btn.innerText = "Voice Connected 🟢";
+                btn.classList.add('active');
+
+            } catch (err) {
+                console.error(err);
+                btn.innerText = "Error";
+            }
+        }
+
+        socket.on('signal', async (data) => {
+            if (!peerConnection) return;
+            if (data.sdp) {
+                await peerConnection.setRemoteDescription(new RTCSessionDescription(data.sdp));
+                if (data.sdp.type === 'offer') {
+                    const answer = await peerConnection.createAnswer();
+                    await peerConnection.setLocalDescription(answer);
+                    socket.emit('signal', { sdp: answer });
+                }
+            } else if (data.ice) {
+                await peerConnection.addIceCandidate(new RTCIceCandidate(data.ice));
+            }
+        });
+    </script>
+</body>
+</html>

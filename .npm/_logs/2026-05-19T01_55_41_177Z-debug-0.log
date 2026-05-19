@@ -1,0 +1,137 @@
+0 verbose cli /data/data/com.termux/files/usr/bin/node /data/data/com.termux/files/usr/bin/npm
+1 info using npm@11.14.1
+2 info using node@v25.8.2
+3 silly config load:file:/data/data/com.termux/files/usr/lib/node_modules/npm/npmrc
+4 silly config load:file:/data/data/com.termux/files/home/.npmrc
+5 silly config load:file:/data/data/com.termux/files/usr/etc/npmrc
+6 verbose title npm install express socket.io
+7 verbose argv "install" "express" "socket.io"
+8 verbose logfile logs-max:10 dir:/data/data/com.termux/files/home/.npm/_logs/2026-05-19T01_55_41_177Z-
+9 verbose logfile /data/data/com.termux/files/home/.npm/_logs/2026-05-19T01_55_41_177Z-debug-0.log
+10 silly logfile done cleaning log files
+11 silly packumentCache heap:1174405120 maxSize:293601280 maxEntrySize:146800640
+12 silly idealTree buildDeps
+13 silly fetch manifest express@^5.2.1
+14 silly packumentCache full:https://registry.npmjs.org/express cache-miss
+15 http fetch GET 200 https://registry.npmjs.org/express 822ms (cache revalidated)
+16 silly packumentCache full:https://registry.npmjs.org/express set size:804926 disposed:false
+17 silly fetch manifest socket.io@^4.8.3
+18 silly packumentCache full:https://registry.npmjs.org/socket.io cache-miss
+19 http fetch GET 200 https://registry.npmjs.org/socket.io 450ms (cache revalidated)
+20 silly packumentCache full:https://registry.npmjs.org/socket.io set size:379231 disposed:false
+21 silly placeDep ROOT express@5.2.1 REPLACE for: home@1.0.0 want: ^5.2.1
+22 silly placeDep ROOT socket.io@4.8.3 REPLACE for: home@1.0.0 want: ^4.8.3
+23 silly reify moves {}
+24 silly audit bulk request {
+24 silly audit   '@socket.io/component-emitter': [ '3.1.2' ],
+24 silly audit   '@types/cors': [ '2.8.19' ],
+24 silly audit   '@types/node': [ '25.9.0' ],
+24 silly audit   '@types/ws': [ '8.18.1' ],
+24 silly audit   accepts: [ '2.0.0', '1.3.8' ],
+24 silly audit   base64id: [ '2.0.0' ],
+24 silly audit   'body-parser': [ '2.2.2' ],
+24 silly audit   bytes: [ '3.1.2' ],
+24 silly audit   'call-bind-apply-helpers': [ '1.0.2' ],
+24 silly audit   'call-bound': [ '1.0.4' ],
+24 silly audit   'content-disposition': [ '1.1.0' ],
+24 silly audit   'content-type': [ '1.0.5', '2.0.0' ],
+24 silly audit   cookie: [ '0.7.2' ],
+24 silly audit   'cookie-signature': [ '1.2.2' ],
+24 silly audit   cors: [ '2.8.6' ],
+24 silly audit   debug: [ '4.4.3' ],
+24 silly audit   depd: [ '2.0.0' ],
+24 silly audit   'dunder-proto': [ '1.0.1' ],
+24 silly audit   'ee-first': [ '1.1.1' ],
+24 silly audit   encodeurl: [ '2.0.0' ],
+24 silly audit   'engine.io': [ '6.6.7' ],
+24 silly audit   'engine.io-parser': [ '5.2.3' ],
+24 silly audit   'mime-db': [ '1.52.0', '1.54.0' ],
+24 silly audit   'mime-types': [ '2.1.35', '3.0.2' ],
+24 silly audit   negotiator: [ '0.6.3', '1.0.0' ],
+24 silly audit   'es-define-property': [ '1.0.1' ],
+24 silly audit   'es-errors': [ '1.3.0' ],
+24 silly audit   'es-object-atoms': [ '1.1.1' ],
+24 silly audit   'escape-html': [ '1.0.3' ],
+24 silly audit   etag: [ '1.8.1' ],
+24 silly audit   finalhandler: [ '2.1.1' ],
+24 silly audit   forwarded: [ '0.2.0' ],
+24 silly audit   fresh: [ '2.0.0' ],
+24 silly audit   'function-bind': [ '1.1.2' ],
+24 silly audit   'get-intrinsic': [ '1.3.0' ],
+24 silly audit   'get-proto': [ '1.0.1' ],
+24 silly audit   gopd: [ '1.2.0' ],
+24 silly audit   'has-symbols': [ '1.1.0' ],
+24 silly audit   hasown: [ '2.0.3' ],
+24 silly audit   'http-errors': [ '2.0.1' ],
+24 silly audit   'iconv-lite': [ '0.7.2' ],
+24 silly audit   inherits: [ '2.0.4' ],
+24 silly audit   'ipaddr.js': [ '1.9.1' ],
+24 silly audit   'is-promise': [ '4.0.0' ],
+24 silly audit   'math-intrinsics': [ '1.1.0' ],
+24 silly audit   'media-typer': [ '1.1.0' ],
+24 silly audit   'merge-descriptors': [ '2.0.0' ],
+24 silly audit   ms: [ '2.1.3' ],
+24 silly audit   'object-assign': [ '4.1.1' ],
+24 silly audit   'object-inspect': [ '1.13.4' ],
+24 silly audit   'on-finished': [ '2.4.1' ],
+24 silly audit   once: [ '1.4.0' ],
+24 silly audit   parseurl: [ '1.3.3' ],
+24 silly audit   'path-to-regexp': [ '8.4.2' ],
+24 silly audit   'proxy-addr': [ '2.0.7' ],
+24 silly audit   qs: [ '6.15.2' ],
+24 silly audit   'range-parser': [ '1.2.1' ],
+24 silly audit   'raw-body': [ '3.0.2' ],
+24 silly audit   router: [ '2.2.0' ],
+24 silly audit   'safer-buffer': [ '2.1.2' ],
+24 silly audit   send: [ '1.2.1' ],
+24 silly audit   'serve-static': [ '2.2.1' ],
+24 silly audit   setprototypeof: [ '1.2.0' ],
+24 silly audit   'side-channel': [ '1.1.0' ],
+24 silly audit   'side-channel-list': [ '1.0.1' ],
+24 silly audit   'side-channel-map': [ '1.0.1' ],
+24 silly audit   'side-channel-weakmap': [ '1.0.2' ],
+24 silly audit   'socket.io-adapter': [ '2.5.6' ],
+24 silly audit   'socket.io-parser': [ '4.2.6' ],
+24 silly audit   statuses: [ '2.0.2' ],
+24 silly audit   toidentifier: [ '1.0.1' ],
+24 silly audit   'type-is': [ '2.1.0' ],
+24 silly audit   'undici-types': [ '7.24.6' ],
+24 silly audit   unpipe: [ '1.0.0' ],
+24 silly audit   vary: [ '1.1.2' ],
+24 silly audit   wrappy: [ '1.0.2' ],
+24 silly audit   ws: [ '8.18.3' ],
+24 silly audit   express: [ '5.2.1' ],
+24 silly audit   'socket.io': [ '4.8.3' ]
+24 silly audit }
+25 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 358ms
+26 silly audit report {
+26 silly audit report   ws: [
+26 silly audit report     {
+26 silly audit report       id: 1119108,
+26 silly audit report       url: 'https://github.com/advisories/GHSA-58qx-3vcg-4xpx',
+26 silly audit report       title: 'ws: Uninitialized memory disclosure',
+26 silly audit report       severity: 'moderate',
+26 silly audit report       vulnerable_versions: '>=8.0.0 <8.20.1',
+26 silly audit report       cwe: [Array],
+26 silly audit report       cvss: [Object]
+26 silly audit report     }
+26 silly audit report   ]
+26 silly audit report }
+27 silly packumentCache corgi:https://registry.npmjs.org/ws cache-miss
+28 http fetch GET 200 https://registry.npmjs.org/ws 269ms (cache miss)
+29 silly packumentCache corgi:https://registry.npmjs.org/ws set size:undefined disposed:false
+30 silly packumentCache corgi:https://registry.npmjs.org/engine.io cache-miss
+31 silly packumentCache corgi:https://registry.npmjs.org/socket.io-adapter cache-miss
+32 http fetch GET 200 https://registry.npmjs.org/engine.io 339ms (cache miss)
+33 silly packumentCache corgi:https://registry.npmjs.org/engine.io set size:undefined disposed:false
+34 http fetch GET 200 https://registry.npmjs.org/socket.io-adapter 621ms (cache miss)
+35 silly packumentCache corgi:https://registry.npmjs.org/socket.io-adapter set size:undefined disposed:false
+36 silly packumentCache corgi:https://registry.npmjs.org/socket.io cache-miss
+37 http fetch GET 200 https://registry.npmjs.org/socket.io 175ms (cache miss)
+38 silly packumentCache corgi:https://registry.npmjs.org/socket.io set size:undefined disposed:false
+39 verbose cwd /data/data/com.termux/files/home
+40 verbose os Linux 5.10.237-android12-9-31999025-abS906BXXSMGZB2
+41 verbose node v25.8.2
+42 verbose npm  v11.14.1
+43 verbose exit 0
+44 info ok
